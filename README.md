@@ -30,3 +30,8 @@ The sketch reads light levels in lux and selects a target angle: below 5 lux it 
 4. Open Serial Monitor at 115200 baud to see lux, target angle, PID output, and servo position.
 
 The PID gains, lux thresholds, pin assignments, and servo range are defined near the top of the sketch and can be tuned for your setup.
+
+
+## Interpreting the control trace
+
+`calculateTargetAngle()` converts lux to a target. The loop compares that target with the previous software command, clamps the integral to ±100 and the update to ±15, then writes the new command. The serial `Servo` field reports this commanded value. Physical travel above 180° needs verification against the installed servo library and actuator. The sketch reads no shaft-position sensor.
